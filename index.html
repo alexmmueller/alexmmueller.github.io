@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="description" content="Alexander Müller — hands-on technical product leader. Internet security, analytics and protocols.">
+<meta name="description" content="Alexander Müller — technical product leader. Security, open protocols, and AI safety and oversight.">
 <style>
 :root{
   --bg:#0b0d10; --chrome:#0f1216; --line:#1d212a;
@@ -136,19 +136,21 @@ const mailLink = () => `<a href="#" data-mail="1">${e(mailAddr()).replace("@"," 
 
 /* ---- whoami ------------------------------------------------------------ */
 const INTRO = `
-Hands-on technical product leader, 15+ years — across internet security,
-analytics and protocols.
+I first dialled up in 1990 and was instantly hooked by the internet’s promise:
+anyone could learn, connect, and participate. I’ve since watched platforms
+concentrate power and turn users into products.
 
-What makes me tick is the thing the internet was supposed to be: a network
-that lets anyone, anywhere, access and share information freely. Most of it
-got folded into a handful of platforms whose actual business is extracting
-from the people using them. The lock-in is a design decision, not an accident.
+[Protocols over platforms](https://www.knightcolumbia.org/content/protocols-not-platforms-a-technological-approach-to-free-speech)
+has guided my work across network analytics, security, and crypto. Today,
+I’m exploring how AI can serve people without concentrating power further.
 
-Decentralization, trust minimization and open, shared governance are close
-to my heart — less as ideology than as plumbing: who holds the keys, who is
-allowed to fork, and who gets to say no.
+My recent work explores AI agent oversight, model evaluation, and interpretability.
+You can find the experiments and open-source contributions on
+[GitHub](https://github.com/alexmmueller).
 
-_Where a lot of this comes from:_ {books}`;
+_Where a lot of this comes from:_ {reading}
+
+Résumé available on request: {contact}`;
 
 /* ---- talks ------------------- [ title, where, year, link (optional) ] -- */
 const TALKS=[
@@ -165,11 +167,14 @@ const TALKS=[
 const HOBBIES=[
  ["synthesizers","patching more than finishing tracks"],
  ["gravel riding","long, unpaved, deliberately unoptimized — and building my own bike computer rather than buying one"],
- ["reading","see: {books}"]];
+ ["reading","see: {reading}"]];
 
 /* ---- books ------------------------- [ title, author, why ] ------------ */
 const BOOKS={
  nonfiction:{
+  "AI, agency & oversight":[
+   ["Superintelligence: Paths, Dangers, Strategies","Nick Bostrom","on what happens when intelligence outpaces our ability to control it","https://books.google.com/books/about/Superintelligence.html?id=7_H8AwAAQBAJ"],
+   ["If Anyone Builds It, Everyone Dies","Eliezer Yudkowsky & Nate Soares","the authors’ case that building superhuman AI before solving alignment risks human extinction","https://www.hachettebookgroup.com/titles/eliezer-yudkowsky/if-anyone-builds-it-everyone-dies/9780316595643/"]],
   "on governance":[
    ["Governing the Commons","Elinor Ostrom","the field data answer to the tragedy of the commons: people do govern shared resources well, given the right rules"],
    ["Governable Spaces","Nathan Schneider","online platforms ended up feudal by default. What democratic design would look like instead"],
@@ -211,6 +216,7 @@ const CONSULTING_BUILT=["Sprinter","ChainSafe Systems","Rhebo (acquired)","Ipoqu
 
 const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const rich=t=>e(t)
+  .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
   .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
   .replace(/_(.+?)_/g,'<span class="dim">$1</span>')
   .replace(/\{(\w+)\}/g,'<a href="#" data-cmd="$1">$1</a>');
@@ -222,7 +228,8 @@ const pad=(s,n)=>String(s)+" ".repeat(Math.max(0,n-String(s).length));
 const CMD={
  help:()=>[`<span class="dim">Commands — tab completes, ↑ recalls.</span>`,``,
    ...[["whoami","who I am"],["talks","talks, writing, podcasts"],
-       ["hobbies","what I do offline"],["books","fiction and non-fiction worth passing on"],
+       ["hobbies","what I do offline"],["reading","books worth passing on"],
+       ["github","code, experiments and open-source contributions"],
        ["consulting","fractional & advisory product work"],
        ["contact","how to reach me"],``,
        ["read","plain page, everything at once"],["clear","clear the screen"]]
@@ -241,7 +248,7 @@ const CMD={
    `<span class="why">${e(w)} · ${y}</span></div>`).join(""),
 
  books:a=>{
-   const item=([t,who,why])=>`<div class="bk"><b>${e(t)}</b> <span class="dim">· ${e(who)}</span>`+
+   const item=([t,who,why,u])=>`<div class="bk">${u?`<a href="${e(u)}" target="_blank" rel="noopener"><b>${e(t)}</b></a>`:`<b>${e(t)}</b>`} <span class="dim">· ${e(who)}</span>`+
      `<span class="why">${e(why)}</span></div>`;
    const grp=(label,list)=>`<div class="grp"><span class="lbl">${e(label)}</span>${list.map(item).join("")}</div>`;
    const nf=()=>Object.entries(BOOKS.nonfiction).map(([g,v])=>grp(g,v)).join("");
@@ -255,7 +262,11 @@ const CMD={
  hobbies:()=>`<div class="kv">`+HOBBIES.map(([k,v])=>
    `<span class="k2">${e(k)}</span><span class="dim">${rich(v)}</span>`).join("")+`</div>`,
 
+ github:()=>`<a href="https://github.com/alexmmueller" target="_blank" rel="noopener">github.com/alexmmueller</a>`,
+
  contact:()=>[`  ${mailLink()}`,
+   `  Résumé available on request (English or German).`,
+   `  <a href="https://github.com/alexmmueller">github.com/alexmmueller</a>`,
    `  <a href="https://x.com/${ME.x}">x.com/${ME.x}</a>`,
    `  <a href="https://${ME.li}">${ME.li}</a>`].join("\n"),
 
@@ -326,18 +337,24 @@ term.addEventListener('click',ev=>{
   if(!ev.target.closest('a,button'))input.focus();});
 document.getElementById('plain').addEventListener('click',ev=>{
   const mail=ev.target.closest('a[data-mail]');
-  if(mail){ev.preventDefault();location.href='mailto:'+mailAddr();}
+  if(mail){ev.preventDefault();location.href='mailto:'+mailAddr();return;}
+  const link=ev.target.closest('a[data-cmd]');
+  if(link){
+    const target=document.getElementById(link.dataset.cmd);
+    if(target){ev.preventDefault();target.scrollIntoView({behavior:'smooth'});}
+  }
 });
 
 document.getElementById('banner').innerHTML=[
  `<b>${e(ME.name)}</b> <span class="dim">— ${e(ME.tagline)}</span>`,
  `<span class="faint">${e(ME.where)} · last login: ${new Date().toDateString()}</span>`,``,
  `<span class="faint">commands</span>  `+
-   ["whoami","talks","hobbies","books","consulting","contact","read","clear"]
+   ["whoami","talks","hobbies","reading","github","consulting","contact","read","clear"]
      .map(c=>`<span class="key">${c}</span>`).join('<span class="faint"> · </span>')+
    `<span class="faint">  (help for detail)</span>`].join("\n");
 
-input.focus(); syncFade();
+echo(CMD.whoami(),'out');
+term.scrollTop=0; syncFade();
 
 document.getElementById('plain').innerHTML=`
  <h2>${e(ME.name)}</h2>
@@ -347,11 +364,11 @@ document.getElementById('plain').innerHTML=`
  <ul>${TALKS.map(([t,w,y,u])=>`<li>${u?`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a>`:e(t)} — ${e(w)}, ${y}</li>`).join('')}</ul>
  <h2>Offline</h2>
  <ul>${HOBBIES.map(([k,v])=>`<li>${e(k)} — ${rich(v)}</li>`).join('')}</ul>
- <h2>Reading</h2>
+ <h2 id="reading">Reading</h2>
  <p class="dim">Mostly one question from different angles: who owns the infrastructure,
  and who gets to decide.</p>
  ${Object.entries(BOOKS.nonfiction).map(([g,v])=>`<div style="margin-top:12px"><div class="dim">${e(g)}</div>
-   <ul>${v.map(([t,who,why])=>`<li>${e(t)} — ${e(who)}<br><span class="dim">${e(why)}</span></li>`).join('')}</ul></div>`).join('')}
+   <ul>${v.map(([t,who,why,u])=>`<li>${u?`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a>`:e(t)} — ${e(who)}<br><span class="dim">${e(why)}</span></li>`).join('')}</ul></div>`).join('')}
  <div style="margin-top:12px"><div class="dim">fiction</div>
    <ul>${BOOKS.fiction.map(([t,who,why])=>`<li>${e(t)} — ${e(who)}<br><span class="dim">${e(why)}</span></li>`).join('')}</ul></div>
  <h2>Consulting</h2>
@@ -359,7 +376,9 @@ document.getElementById('plain').innerHTML=`
  <div class="dim" style="margin-top:10px">What I help with</div>
  <ul>${CONSULTING_HELP.map(t=>`<li>${rich(t)}</li>`).join('')}</ul>
  <p style="margin-top:10px"><span class="dim">Built this at:</span> ${CONSULTING_BUILT.map(e).join(' · ')}</p>
- <h2>Contact</h2>
+ <h2 id="contact">Contact</h2>
+ <p>Résumé available on request (English or German).</p>
+ <p><a href="https://github.com/alexmmueller">github.com/alexmmueller</a></p>
  <p>${mailLink()} · <a href="https://x.com/${ME.x}">x.com/${ME.x}</a>
     · <a href="https://${ME.li}">${ME.li}</a></p>
  <p style="margin-top:24px"><button class="tog" onclick="document.body.classList.remove('plain')">back to the terminal</button></p>`;
