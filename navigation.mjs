@@ -7,7 +7,8 @@ export const pages = [
 ];
 export function resolvePage(id){
  const aliases={update:'about',consulting:'about',offline:'about',talks:'writing',reading:'writing'};
- return aliases[id]||(pages.some(p=>p.id===id)?id:'home');
+ if(typeof id!=='string')return 'home';
+ return Object.hasOwn(aliases,id)?aliases[id]:(pages.some(p=>p.id===id)?id:'home');
 }
 export function normalize(weights) {
   if (!weights.length || weights.some(x=>!Number.isFinite(x)||x<0)) throw Error('Invalid weights');

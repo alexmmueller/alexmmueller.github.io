@@ -3,6 +3,7 @@ import {FEATURE_NAMES} from './model/features.mjs';
 import {BrowserVisits,detectBrowserContext} from './visitor-profile.mjs';
 import {ExperimentClient} from './experiment-client.mjs';
 import {modelURL,modelStatus} from './model-source.mjs';
+import {outputBus} from './output-connectors.mjs';
 import {EventPass} from './event-pass.mjs';
 import {ME,INTRO,TALKS,HOBBIES,BOOKS,CONSULTING_INTRO,CONSULTING_HELP,CONSULTING_BUILT,IMPRINT} from './content.mjs';
 import {pages,percentages,freezeSnapshot,resolvePage} from './navigation.mjs';
@@ -20,14 +21,14 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function rich(t){return escape(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/_(.+?)_/g,'<span class="dim">$1</span>').replace(/\{(\w+)\}/g,(_,p)=>`<a href="#${resolvePage(p)}" data-go="${resolvePage(p)}">${p}</a>`)}
 const flow=t=>t.trim().split(/\n\s*\n/).map(p=>`<p>${rich(p.replace(/\s*\n\s*/g,' '))}</p>`).join('');
 const name=id=>id==='home'?'Home':pages.find(p=>p.id===id)?.label||id;
-function book([title,author,why,url,language]){return `<li>${url?`<a href="${escape(url)}" lang="${language==='Deutsch'?'de':'en'}" target="_blank" rel="noopener">${escape(title)}</a>`:escape(title)}<span class="meta">${escape(author)} · ${escape(language||'')}</span><span class="annotation">${escape(why)}</span></li>`}
-function contact(){const address=IMPRINT.addressLines.length?`<h2>Impressum</h2><p>${escape(IMPRINT.name)}<br>${IMPRINT.addressLines.map(escape).join('<br>')}</p>`:`<h2>Site operator</h2><p>${escape(IMPRINT.name)} · ${escape(ME.where)}</p>`;return `<p>Résumé available on request (English or German).</p><p><a href="mailto:${ME.mailUser}@${ME.mailHost}">${ME.mailUser} (at) ${ME.mailHost}</a></p><p class="small"><a href="https://github.com/alexmmueller" target="_blank" rel="noopener">GitHub ↗</a><br><a href="https://x.com/${ME.x}" target="_blank" rel="noopener">X ↗</a><br><a href="https://${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a></p>${address}<h2 id="font-credits">Typography</h2><p><a href="https://www.collletttivo.it/typefaces/apfel-grotezk" target="_blank" rel="noopener">Apfel Grotezk</a> — Collletttivo.<br><a href="https://commitmono.com/" target="_blank" rel="noopener">Commit Mono</a> — Eigil Nikolajsen.</p><p class="small">Fonts are embedded, not loaded from a third-party font service. Both use the SIL Open Font License 1.1.</p>${$('font-licenses-template')?.innerHTML||''}`}
+function book([title,author,why,url,language]){return `<li>${url?`<a href="${escape(url)}" lang="${language==='Deutsch'?'de':'en'}" target="_blank" rel="noopener">${escape(title)}</a>`:escape(title)}<span class="meta">${escape(author)} · ${escape(language||'')}</span></li>`}
+function contact(){const address=IMPRINT.addressLines.length?`<h2>Impressum</h2><p>${escape(IMPRINT.name)}<br>${IMPRINT.addressLines.map(escape).join('<br>')}</p>`:`<h2>Site operator</h2><p>${escape(IMPRINT.name)} · ${escape(ME.where)}</p>`;return `<p><a href="mailto:${ME.mailUser}@${ME.mailHost}">${ME.mailUser} (at) ${ME.mailHost}</a></p><p class="small"><a href="https://github.com/alexmmueller" target="_blank" rel="noopener">GitHub</a><br><a href="https://${ME.li}" target="_blank" rel="noopener">LinkedIn</a></p>${address}`}
 const sections={
  update:()=>`<h1 id="page-title">${escape(ME.tagline)}.</h1>${flow(INTRO)}`,
- talks:()=>`<h1 id="page-title">Talks & writing</h1><ul>${TALKS.map(([t,w,y,u])=>`<li><a href="${escape(u)}" target="_blank" rel="noopener">${escape(t)} ↗</a><span class="meta">${escape(w)} · ${y}</span></li>`).join('')}</ul>`,
- reading:()=>`<h1 id="page-title">Reading</h1><p>Mostly one question from different angles: who owns the infrastructure, and who gets to decide.</p>${Object.entries(BOOKS.nonfiction).map(([g,v])=>`<h2>${escape(g)}</h2><ul>${v.map(book).join('')}</ul>`).join('')}<h2>fiction</h2><ul>${BOOKS.fiction.map(book).join('')}</ul>`,
- offline:()=>`<h1 id="page-title">Offline</h1><ul>${HOBBIES.map(([k,v])=>`<li>${escape(k)}<span class="annotation">${rich(v)}</span></li>`).join('')}</ul>`,
- consulting:()=>`<h1 id="page-title">Consulting</h1>${flow(CONSULTING_INTRO)}<h2>What I help with</h2><ul>${CONSULTING_HELP.map(t=>`<li>${rich(t)}</li>`).join('')}</ul><h2>Built this at</h2><p>${CONSULTING_BUILT.map(escape).join(' · ')}</p><p><a href="#contact" data-go="contact">Get in touch →</a></p>`,
+ talks:()=>`<h1 id="page-title">Talks & writing</h1><ul>${TALKS.map(([t,w,y,u])=>`<li><a href="${escape(u)}" target="_blank" rel="noopener">${escape(t)}</a><span class="meta">${escape(w)} · ${y}</span></li>`).join('')}</ul>`,
+ reading:()=>`<h1 id="page-title">Reading</h1>${Object.entries(BOOKS.nonfiction).map(([g,v])=>`<h2>${escape(g)}</h2><ul>${v.map(book).join('')}</ul>`).join('')}<h2>fiction</h2><ul>${BOOKS.fiction.map(book).join('')}</ul>`,
+ offline:()=>`<h1 id="page-title">Offline</h1><ul>${HOBBIES.map(([k,v])=>k==='reading'?`<li>${rich('{reading}')}</li>`:`<li>${escape(k)}<span class="annotation">${rich(v)}</span></li>`).join('')}</ul>`,
+ consulting:()=>`<h1 id="page-title">Consulting</h1>${flow(CONSULTING_INTRO.trim().split(/\n\s*\n/)[0]).replace('</p>',' <a href="#contact" data-go="contact">Contact</a></p>')}`,
  contact:()=>`<h1 id="page-title">Contact</h1>${contact()}`
 };
 const sectionBody=id=>sections[id]().replace(/<h1 id="page-title">.*?<\/h1>/s,'');
@@ -42,6 +43,7 @@ const canvas=$('scene'),ctx=canvas.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduced.matches,palette=0,frame=0,raf=0,last=0,version=0;
 let page=resolvePage(location.hash.slice(1));
+if(location.hash&&location.hash!=='#'+page)history.replaceState(null,'','#'+page);
 let visited=new Set([page]),cue=null,cueMode=null,exhibit='model';
 let pointer=null,pointerQueued=null,pointerTimer=0,lastEvent='Page opened';
 const visits=new BrowserVisits();
@@ -155,8 +157,9 @@ function renderPage(id,focus=false){
  clearTimeout(pointerTimer);pointerTimer=0;pointerQueued=null;pointer=null;page=id;visited.add(id);cue=null;cueMode=null;lastEvent=`Page · ${name(id)}`;
  const pos=pages.findIndex(p=>p.id===page)+1;
  $('copy').hidden=page==='home';
+ $('copy').dataset.page=page;
  $('gallery').hidden=page!=='home';
- $('copy').innerHTML=page==='home'?'':`<p class="kicker">${escape(name(page)).toUpperCase()}</p>`+copies[page]();
+ $('copy').innerHTML=page==='home'?'':copies[page]();
  applyExhibit();
  document.title=name(page)+' — Alexander Müller';
  version++;live=snapshot();learner.beginPage(live);updateFacts();
@@ -200,9 +203,9 @@ function plane(c,def,layer){
  stroke([...corners,corners[0]],active?'#8a927f':'#bfc5b7',active?1.1:.5);
  const top=point(c,0,-h/2),bottom=point(c,0,h/2);
  ctx.textAlign='center';ctx.fillStyle='#61695b';ctx.font=`${layout.mobile?8:10}px "Commit Mono",monospace`;
- ctx.fillText(def.label,top.x,top.y-22);
+ ctx.fillText(def.label,top.x,layer===3?bottom.y+23:top.y-22);
  ctx.font=`${layout.mobile?7:9}px "Commit Mono",monospace`;ctx.fillStyle='#61695b';
- ctx.fillText(def.axis,bottom.x,bottom.y+23);
+ ctx.fillText(def.axis,bottom.x,bottom.y+(layer===3?38:23));
  return {left:point(c,-w/2,0),right:point(c,w/2,0)};
 }
 function connector(a,b,route,progress){
@@ -224,20 +227,64 @@ function connector(a,b,route,progress){
 function draw(){
  packetCount=0;if(!pass||!isModelVisible())return;ctx.clearRect(0,0,layout.width,layout.height);
  const {art,centers,scale,mobile}=layout,p=clamp(age/DURATION);
- // Output probability fan returns to the flat navigation through its whitespace band.
- const origin=point(centers[3],planes[3].cols*CELL/2,0);
- if(!mobile){
-  layout.nav.forEach((end,i)=>{
-   if(pages[i].id===page)return;
-   const probability=score[i],bus=art.y-42-i*5;
-   ctx.strokeStyle=`rgba(113,122,103,${.07+probability*.2})`;ctx.lineWidth=.35+probability*.6;
-   ctx.beginPath();ctx.moveTo(origin.x,origin.y);
-   ctx.bezierCurveTo(layout.width-16,origin.y,layout.width-16,bus,layout.width-54,bus);
-   ctx.lineTo(end.x+8,bus);ctx.quadraticCurveTo(end.x,bus,end.x,bus-8);ctx.lineTo(end.x,end.y+5);ctx.stroke();
-   ctx.fillStyle=`rgba(105,116,94,${.2+probability*.4})`;ctx.beginPath();ctx.arc(end.x,end.y+5,1.7,0,Math.PI*2);ctx.fill();
+ // Try measured connections at every width; reject only genuinely blocked paths.
+ // The output vector continues right, matching the activation flow.
+ const source=point(centers[3],planes[3].cols*CELL/2,0);
+ const connectorKey=JSON.stringify([source,layout.width,layout.height,mobile,[...document.querySelectorAll(".nav-link .prob")].map(el=>el.textContent)]);
+ if(layout.outputKey!==connectorKey){
+  const shellRect=document.querySelector('.shell').getBoundingClientRect();
+  const relative=r=>({x:r.left-shellRect.left,y:r.top-shellRect.top,w:r.width,h:r.height});
+  const visible=el=>{
+   if(!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')return false;
+   for(let ancestor=el;ancestor;ancestor=ancestor.parentElement){
+    if(ancestor.matches('details:not([open])')&&!ancestor.querySelector(':scope > summary')?.contains(el))return false;
+   }
+   return true;
+  };
+  const textRects=[];
+  // Measure actual text lines, not a full-width intro wrapper's empty space.
+  const root=document.querySelector('.shell'),walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+   const node=walker.currentNode,el=node.parentElement;
+   if(!node.textContent.trim()||!visible(el)||el.closest('script,style,canvas,.sr,[hidden]'))continue;
+   const range=document.createRange();range.selectNodeContents(node);
+   for(const r of range.getClientRects())if(r.width&&r.height)textRects.push(relative(r));
+  }
+  // Canvas labels are text planes too; match plane()'s actual fonts/baselines.
+  ctx.save();centers.forEach((c,i)=>{
+   const def=planes[i],h=def.rows*(def.cell||CELL),top=point(c,0,-h/2),bottom=point(c,0,h/2);
+   for(const [text,anchor,size] of [[def.label,{x:top.x,y:i===3?bottom.y+23:top.y-22},mobile?8:10],[def.axis,{x:bottom.x,y:bottom.y+(i===3?38:23)},mobile?7:9]]){
+    ctx.font=`${size}px "Commit Mono",monospace`;const m=ctx.measureText(text);
+    textRects.push({x:anchor.x-m.width/2,y:anchor.y-size,w:m.width,h:size+2});
+   }
+  });ctx.restore();
+  const ends=[...document.querySelectorAll('.nav-link .prob')].map(el=>{
+   const range=document.createRange();range.selectNodeContents(el);
+   const r=relative([...range.getClientRects()].find(r=>r.width>0)||el.getBoundingClientRect());
+   return{x:r.x+r.w/2,y:r.y+r.h+8};
   });
+  // Intersect the canvas with the visible viewport in the same shell space.
+  const x=Math.max(0,-shellRect.left),y=Math.max(0,-shellRect.top);
+  const bounds={x,y,w:Math.max(0,Math.min(layout.width,innerWidth-shellRect.left)-x),h:Math.max(0,Math.min(layout.height,innerHeight-shellRect.top)-y)};
+  layout.outputFan=outputBus({source,ends,bounds,obstacles:textRects});
+  canvas.dataset.outputTargets=JSON.stringify(ends);
+  canvas.dataset.outputTrunks=String(layout.outputFan.trunk?1:0);
+  layout.outputKey=connectorKey;
+  canvas.dataset.outputFan=layout.outputFan.reason||'shown';
+  canvas.dataset.outputPaths=String(layout.outputFan.paths.length);
  }
- // On compact screens omit the output caption; navigation already carries the scores.
+ if(layout.outputFan.trunk){
+  const t=layout.outputFan.trunk;
+  ctx.strokeStyle="rgba(113,122,103,.25)";ctx.lineWidth=.85;
+  ctx.beginPath();ctx.moveTo(t.start.x,t.start.y);ctx.bezierCurveTo(t.c1.x,t.c1.y,t.c2.x,t.c2.y,t.turn.x,t.turn.y);ctx.lineTo(t.fork.x,t.fork.y);ctx.stroke();
+ }
+ layout.outputFan.paths.forEach(({start,c1,c2,end},i)=>{
+  const probability=score[i];
+  ctx.strokeStyle=`rgba(113,122,103,${.16+probability*.22})`;ctx.lineWidth=.65+probability*.45;
+  ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.bezierCurveTo(c1.x,c1.y,c2.x,c2.y,end.x,end.y);ctx.stroke();
+  ctx.strokeStyle=`rgba(105,116,94,${.35+probability*.35})`;ctx.beginPath();ctx.moveTo(end.x-2.5,end.y+4);ctx.lineTo(end.x,end.y);ctx.lineTo(end.x+2.5,end.y+4);ctx.stroke();
+ });
+ // Output labels sit below their cells to leave the upward fan unobstructed.
  const bounds=centers.map((c,i)=>plane(c,planes[i],i));
  for(let layer=0;layer<3;layer++)for(let lane=0;lane<8;lane++){
   const offset=(lane-3.5)*scale*CELL*.3;
@@ -252,7 +299,7 @@ function resize(){
  const shell=document.querySelector('.shell'),s=shell.getBoundingClientRect(),a=$('art').getBoundingClientRect();
  const relative=r=>({x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height});
  const art=relative(a),mobile=innerWidth<=760;
- const scale=Math.min(.82,(art.w-54)/650)*.94,left=art.x+50*scale,right=art.x+art.w-52*scale,cy=art.y+(mobile?145:164);
+ const scale=Math.min(.62,(art.w-54)/650)*.94,left=art.x+50*scale,right=art.x+art.w-52*scale,cy=art.y+(mobile?135:145);
  layout={width:s.width,height:art.y+art.h,art,mobile,scale,
   centers:planes.map((p,i)=>({x:left+(right-left)*i/3,y:cy-(i%2?8:0)})),
   nav:[...document.querySelectorAll('.nav-link')].map(el=>{const r=relative(el.getBoundingClientRect());return{x:r.x+r.w/2,y:r.y+r.h}}),
@@ -260,6 +307,28 @@ function resize(){
  };
  const dpr=Math.min(devicePixelRatio||1,2);canvas.width=layout.width*dpr;canvas.height=layout.height*dpr;canvas.style.width=layout.width+'px';canvas.style.height=layout.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
 }
+// Relevant DOM reflow invalidates cached geometry, never model inference.
+// Coalesce ResizeObserver bursts; unchanged/hidden layouts do not redraw.
+let connectorLayoutFrame=0,connectorLayoutSignature='';
+const connectorLayoutTargets=[document.querySelector('.shell'),$('art'),$('details'),...document.querySelectorAll('nav,.model-intro,.model-info,#model-intro,#model-info')].filter(Boolean);
+const queueConnectorLayout=()=>{
+ if(!isModelVisible()||document.hidden||!$('art').getClientRects().length)return;
+ const signature=connectorLayoutTargets.map(el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height].join(',')}).join('|');
+ if(signature===connectorLayoutSignature)return;
+ connectorLayoutSignature=signature;
+ if(connectorLayoutFrame)return;
+ connectorLayoutFrame=requestAnimationFrame(()=>{
+  connectorLayoutFrame=0;
+  if(!isModelVisible()||document.hidden||!$('art').getClientRects().length)return;
+  resize();draw();
+ });
+};
+const connectorLayoutObserver=new ResizeObserver(queueConnectorLayout);
+connectorLayoutTargets.forEach(el=>connectorLayoutObserver.observe(el));
+// Scrolling changes viewport clipping, not model inputs or event replay.
+addEventListener('scroll',queueConnectorLayout,{passive:true});
+for(const disclosure of [$('details'),$('experiment')].filter(Boolean))disclosure.addEventListener('toggle',()=>{connectorLayoutSignature='';queueConnectorLayout()});
+addEventListener('visibilitychange',()=>{if(!document.hidden){connectorLayoutSignature='';queueConnectorLayout()}});
 function advance(dt){eventPass.advance(dt)}
 function animate(now){
  raf=0;
@@ -342,11 +411,12 @@ window.websiteStudy={
 function applyExhibit(){
  const home=page==='home',model=home&&exhibit==='model';
  document.body.dataset.exhibit=home?exhibit:'content';
- $('exhibit-caption').hidden=!home;
+ $('exhibit-caption').hidden=!home||model;
  $('pages').setAttribute('aria-label',model?'Main navigation; experimental next-page predictions':'Main navigation');
- $('art').hidden=!model;$('scene').hidden=!model;
+ $('art').hidden=!model;$('scene').hidden=!model;$('model-intro').hidden=!model;
+ if(!model)$('details').open=false;
  $('ethereum-panel').hidden=!(home&&exhibit==='ethereum');
- $('switcher').hidden=!home;
+ $('switcher').hidden=true;
  document.querySelectorAll('[data-exhibit]').forEach(b=>{const active=b.dataset.exhibit===exhibit;b.setAttribute('aria-pressed',String(active))});
  $('exhibit-caption').textContent=exhibit==='model'?'Neural model · cold start':'Ethereum network & consensus · planned';
  updateLearningUI();
@@ -402,6 +472,17 @@ $('retry-collection').addEventListener('click',()=>{if(canCollect)void client.re
 $('exclude-visits').addEventListener('change',async()=>{if(!canCollect)return;savePreference(client.state.participating);if(client.state.participating){await client.withdraw();await startParticipation();}});
 $('experiment').addEventListener('toggle',()=>{if($('experiment').open)$('details').open=false;});
 $('details').addEventListener('toggle',()=>{if($('details').open)$('experiment').open=false;});
+function closeModelExplanation(restoreFocus=false){
+ $('details').open=false;
+ if(restoreFocus)$('details').querySelector('summary').focus({preventScroll:true});
+}
+$('close-details').addEventListener('click',()=>closeModelExplanation(true));
+addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('details').open){event.preventDefault();closeModelExplanation(true);}
+});
+addEventListener('click',event=>{
+ if($('details').open&&!$('details').contains(event.target))closeModelExplanation();
+});
 let savedPreference={};if(canCollect)try{savedPreference=JSON.parse(localStorage.getItem(preferenceKey)||'{}')||{};}catch{}
 $('exclude-visits').checked=typeof savedPreference.exclude==='boolean'?savedPreference.exclude:localHost;
 

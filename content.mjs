@@ -20,13 +20,8 @@ concentrate power and turn users into products.
 has guided my work across network analytics, security, and crypto. Today,
 I’m exploring how AI can serve people without concentrating power further.
 
-My recent work explores AI agent oversight, model evaluation, and interpretability.
-You can find the experiments and open-source contributions on
-[GitHub](https://github.com/alexmmueller).
-
-_Where a lot of this comes from:_ {reading}
-
-Résumé available on request: {contact}`;
+My recent work explores AI agent oversight, model evaluation and interpretability.
+[Experiments and open-source contributions](https://github.com/alexmmueller).`;
 
 /* ---- talks ------------------- [ title, where, year, link (optional) ] -- */
 const TALKS=[
@@ -41,8 +36,8 @@ const TALKS=[
 
 /* ---- hobbies ------------------------------- [ label, text ] ----------- */
 const HOBBIES=[
- ["synthesizers","patching more than finishing tracks"],
- ["gravel riding","long, unpaved, deliberately unoptimized — and building my own bike computer rather than buying one"],
+ ["synthesizers","Recovering from Eurorack GAS, in love with [esoteric electronic instruments](https://patch-point.com/collections/ciat-lonbarde)"],
+ ["gravel riding","It's not the destination, it's the gravel."],
  ["reading","see: {reading}"]];
 
 /* ---- books --------------- [ title, author, why, URL, language ] -------- */
