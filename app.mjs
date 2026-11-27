@@ -4,7 +4,7 @@ import {BrowserVisits,detectBrowserContext} from './visitor-profile.mjs';
 import {ExperimentClient} from './experiment-client.mjs';
 import {modelURL,modelStatus} from './model-source.mjs';
 import {EventPass} from './event-pass.mjs';
-import {ME,INTRO,TALKS,HOBBIES,BOOKS,CONSULTING_INTRO,CONSULTING_HELP,CONSULTING_BUILT} from './content.mjs';
+import {ME,INTRO,TALKS,HOBBIES,BOOKS,CONSULTING_INTRO,CONSULTING_HELP,CONSULTING_BUILT,IMPRINT} from './content.mjs';
 import {pages,percentages,freezeSnapshot,resolvePage} from './navigation.mjs';
 import {validateSiteConfig,collectionAllowed,artifactAllowed} from './site-mode.mjs';
 // Configuration is mandatory: absent, malformed or contradictory deployments
@@ -20,8 +20,8 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function rich(t){return escape(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/_(.+?)_/g,'<span class="dim">$1</span>').replace(/\{(\w+)\}/g,(_,p)=>`<a href="#${resolvePage(p)}" data-go="${resolvePage(p)}">${p}</a>`)}
 const flow=t=>t.trim().split(/\n\s*\n/).map(p=>`<p>${rich(p.replace(/\s*\n\s*/g,' '))}</p>`).join('');
 const name=id=>id==='home'?'Home':pages.find(p=>p.id===id)?.label||id;
-function book([title,author,why,url]){return `<li>${url?`<a href="${escape(url)}" target="_blank" rel="noopener">${escape(title)}</a>`:escape(title)}<span class="meta">${escape(author)}</span><span class="annotation">${escape(why)}</span></li>`}
-function contact(){return `<p>Résumé available on request (English or German).</p><p><a href="mailto:${ME.mailUser}@${ME.mailHost}">${ME.mailUser} (at) ${ME.mailHost}</a></p><p class="small"><a href="https://github.com/alexmmueller" target="_blank" rel="noopener">GitHub ↗</a><br><a href="https://x.com/${ME.x}" target="_blank" rel="noopener">X ↗</a><br><a href="https://${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a></p>`}
+function book([title,author,why,url,language]){return `<li>${url?`<a href="${escape(url)}" lang="${language==='Deutsch'?'de':'en'}" target="_blank" rel="noopener">${escape(title)}</a>`:escape(title)}<span class="meta">${escape(author)} · ${escape(language||'')}</span><span class="annotation">${escape(why)}</span></li>`}
+function contact(){const address=IMPRINT.addressLines.length?`<h2>Impressum</h2><p>${escape(IMPRINT.name)}<br>${IMPRINT.addressLines.map(escape).join('<br>')}</p>`:`<h2>Site operator</h2><p>${escape(IMPRINT.name)} · ${escape(ME.where)}</p>`;return `<p>Résumé available on request (English or German).</p><p><a href="mailto:${ME.mailUser}@${ME.mailHost}">${ME.mailUser} (at) ${ME.mailHost}</a></p><p class="small"><a href="https://github.com/alexmmueller" target="_blank" rel="noopener">GitHub ↗</a><br><a href="https://x.com/${ME.x}" target="_blank" rel="noopener">X ↗</a><br><a href="https://${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a></p>${address}<h2 id="font-credits">Typography</h2><p><a href="https://www.collletttivo.it/typefaces/apfel-grotezk" target="_blank" rel="noopener">Apfel Grotezk</a> — Collletttivo.<br><a href="https://commitmono.com/" target="_blank" rel="noopener">Commit Mono</a> — Eigil Nikolajsen.</p><p class="small">Fonts are embedded, not loaded from a third-party font service. Both use the SIL Open Font License 1.1.</p>${$('font-licenses-template')?.innerHTML||''}`}
 const sections={
  update:()=>`<h1 id="page-title">${escape(ME.tagline)}.</h1>${flow(INTRO)}`,
  talks:()=>`<h1 id="page-title">Talks & writing</h1><ul>${TALKS.map(([t,w,y,u])=>`<li><a href="${escape(u)}" target="_blank" rel="noopener">${escape(t)} ↗</a><span class="meta">${escape(w)} · ${y}</span></li>`).join('')}</ul>`,
@@ -88,7 +88,7 @@ function updateLearningUI(){
  const synthetic=summary.kind==='diagnostic'&&summary.version==='demo-pointer-v1';
  const provenance=synthetic?'Synthetic-trained demo · uncalibrated; not visitor evidence':summary.kind==='bootstrap'?'Neutral bootstrap · uncalibrated; no training labels':summary.kind==='diagnostic'?'QA diagnostic · uncalibrated; not visitor evidence':'Shared experimental model · uncalibrated';
  if(exhibit==='model')$('exhibit-caption').textContent=provenance;
- $('model-provenance').textContent=synthetic?'Loaded demo-pointer-v1: trained on synthetic cue/proximity examples, not visitor navigation. Percentages are uncalibrated. No human-visitor accuracy or utility has been established.':summary.kind==='bootstrap'?'Neutral bootstrap: zero output weights produce neutral probabilities. Hidden weights are seeded random initial parameters, not pretraining. No trained artifact is active.':provenance+'. Published weights are fixed in this tab; these diagnostics do not establish human-visitor accuracy.';
+ $('model-provenance').textContent=synthetic?'Synthetic training · uncalibrated; not visitor evidence.':summary.kind==='bootstrap'?'Neutral fallback · no trained model active.':provenance+'. Weights are fixed in this tab.';
  if(pass?.inference){$('feature-values').innerHTML=FEATURE_NAMES.map((name,i)=>`<div><span>${name}</span><code>${pass.inference.features[i].toFixed(3)}</code></div>`).join('')}
 }
 function paintScores(dist){
@@ -158,7 +158,7 @@ function renderPage(id,focus=false){
  $('gallery').hidden=page!=='home';
  $('copy').innerHTML=page==='home'?'':`<p class="kicker">${escape(name(page)).toUpperCase()}</p>`+copies[page]();
  applyExhibit();
- document.title=name(page)+' — Alexander Müller · '+(isDemo?'local demo':'study');
+ document.title=name(page)+' — Alexander Müller';
  version++;live=snapshot();learner.beginPage(live);updateFacts();
  // A route change explicitly starts a new context, cancelling the previous pass.
  // Ordinary cue arrivals are queued and do not mutate the pass in progress.
@@ -365,7 +365,7 @@ function updateCollectionUI(state=client.state){
  $('collection-controls').hidden=!canCollect;
  $('demo-privacy').hidden=canCollect;
  if(!canCollect){
-  label.textContent=isDemo?'local-only demo':'collection unavailable';
+  label.textContent=isDemo?'no collection':'collection unavailable';
   $('participate').hidden=true;$('withdraw').hidden=true;$('retry-collection').hidden=true;
   $('collection-message').textContent='No application navigation collection. Browser-local diagnostics only; prior consent is ignored.';
   return;

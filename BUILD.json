@@ -1,7 +1,7 @@
 {
-  "index.html": "3c40c0dc1d382559d1603fec19317046e92dd7877648d48f0027bb93aa5e9d5b",
-  "app.mjs": "ac25c35879c921d3cfb3c0b6869846c914a2e7bc129a88fe14a2614bed0def90",
-  "content.mjs": "10f459951a47e8220dbbf1dbd01f085c5452f001f03609c2d74593563229da35",
+  "index.html": "f52aae1d603d77a44670c230a30f5c973a54e35b4b3c8de57c8a6636b5c504ac",
+  "app.mjs": "84f0660f56c91ceead1b24b6be65d63049d1a699b6a0e97af58241a9de3f14a0",
+  "content.mjs": "a0fb278b8114f31411b37ab2becbfc85cb667139e160ae114e834616793da360",
   "navigation.mjs": "bdb57178e4b933cc5e50753abe80a42f75a6eefa82796de3da7e5aa16e8e2c90",
   "event-pass.mjs": "d07b2f3729a9b0719a2839b284d0c62e4301875ce97e649cf1ab5874f6057203",
   "visitor-profile.mjs": "20400d771e846b9d884cbecbb8085162dad032aa66539209c9157141b320b9cf",
@@ -13,6 +13,9 @@
   "model/neural-model.mjs": "0c529d6ac5b193cbeb745097928e4b0744d5e69a1be5ec96032cfd432b15978b",
   "model/shared-learner.mjs": "8e45d8291da5960340caf4cbbf27b4cc9b183f071ac72121e41fd33c58ca1e2e",
   "model/artifact.mjs": "d0c226b84ba0279713e4428d116174070b65905ef0d04d4ac7ba8ff5bf0c2220",
+  "model/train.mjs": "c3b66cd28dcd3a00ba47ae16b5ca18ad87e89dfb1fc0210c90736fabb9891e19",
+  "scripts/train-demo.mjs": "770293f02a39c1e8cb808fee1b9987b131804d635c1ef26b466c1577baad3291",
+  "data/demo-navigation.json": "0d21fed777d138c2bfc45cbab3b06ab18c88522c09da5529f2fbbbd36abe60c6",
   "model.demo.json": "31ddf6d6ae87947885d3f0bcbeb43c1aaf3aa1e3a1553ec398b858a6220eb38b",
   "site-config.json": "01fb507bec45cd6037cddf5768528ab9628562037d85e614b799471309bb727a"
 }

@@ -45,33 +45,33 @@ const HOBBIES=[
  ["gravel riding","long, unpaved, deliberately unoptimized — and building my own bike computer rather than buying one"],
  ["reading","see: {reading}"]];
 
-/* ---- books ------------------------- [ title, author, why ] ------------ */
+/* ---- books --------------- [ title, author, why, URL, language ] -------- */
 const BOOKS={
  nonfiction:{
   "AI, agency & oversight":[
-   ["Superintelligence: Paths, Dangers, Strategies","Nick Bostrom","on what happens when intelligence outpaces our ability to control it","https://books.google.com/books/about/Superintelligence.html?id=7_H8AwAAQBAJ"],
-   ["If Anyone Builds It, Everyone Dies","Eliezer Yudkowsky & Nate Soares","the authors’ case that building superhuman AI before solving alignment risks human extinction","https://www.hachettebookgroup.com/titles/eliezer-yudkowsky/if-anyone-builds-it-everyone-dies/9780316595643/"]],
+   ["Superintelligence: Paths, Dangers, Strategies","Nick Bostrom","on what happens when intelligence outpaces our ability to control it","https://global.oup.com/academic/product/superintelligence-9780199678112","English"],
+   ["If Anyone Builds It, Everyone Dies","Eliezer Yudkowsky & Nate Soares","the authors’ case that building superhuman AI before solving alignment risks human extinction","https://www.hachettebookgroup.com/titles/eliezer-yudkowsky/if-anyone-builds-it-everyone-dies/9780316595643/","English"]],
   "on governance":[
-   ["Governing the Commons","Elinor Ostrom","the field data answer to the tragedy of the commons: people do govern shared resources well, given the right rules"],
-   ["Governable Spaces","Nathan Schneider","online platforms ended up feudal by default. What democratic design would look like instead"],
-   ["Plurality","Audrey Tang & E. Glen Weyl","technology for collaborating across difference — written in the open, the way it argues for"]],
+   ["Governing the Commons","Elinor Ostrom","the field data answer to the tragedy of the commons: people do govern shared resources well, given the right rules","https://www.cambridge.org/core/books/governing-the-commons/7AB7AE11BADA84409C34815CC288CD79","English"],
+   ["Governable Spaces","Nathan Schneider","online platforms ended up feudal by default. What democratic design would look like instead","https://www.ucpress.edu/books/governable-spaces/paper","English"],
+   ["Plurality","Audrey Tang & E. Glen Weyl","technology for collaborating across difference — written in the open, the way it argues for","https://plurality.net/","English"]],
   "internet utopia & dystopia":[
-   ["Platform Capitalism","Nick Srnicek","why the platform shape keeps winning. Short, clear-eyed"],
-   ["Platform Socialism","James Muldoon","what the alternative would actually have to look like"],
-   ["Digitale Solidarität","Blankertz & Engeler","on aligning technology with people rather than capital"]],
+   ["Platform Capitalism","Nick Srnicek","why the platform shape keeps winning. Short, clear-eyed","https://www.politybooks.com/bookdetail?book_slug=platform-capitalism--9781509504862","English"],
+   ["Platform Socialism","James Muldoon","what the alternative would actually have to look like","https://www.plutobooks.com/product/platform-socialism/","English"],
+   ["Digitale Solidarität","Aline Blankertz & Malte Engeler","on aligning technology with people rather than capital","https://dietzberlin.de/produkt/digitale-solidaritaet/","Deutsch"]],
   "working in public":[
-   ["Working in Public","Nadia Eghbal","most open source is held up by a handful of maintainers, not a community. The economics of that"],
-   ["The Cathedral & the Bazaar","Eric S. Raymond","the original argument for building in the open"],
-   ["Peer to Peer: The Commons Manifesto","Bauwens, Kostakis & Pazaitis","peer production as an economic model, not a hobby"]],
+   ["Working in Public","Nadia Eghbal","most open source is held up by a handful of maintainers, not a community. The economics of that","https://stripe.press/book/working-in-public","English"],
+   ["The Cathedral & the Bazaar","Eric S. Raymond","the original argument for building in the open","https://www.oreilly.com/library/view/the-cathedral/0596001088/","English"],
+   ["Peer to Peer: The Commons Manifesto","Bauwens, Kostakis & Pazaitis","peer production as an economic model, not a hobby","https://services.publishing.umich.edu/Books/P/Peer-to-Peer2","English"]],
   "digital history":[
-   ["The Dream Machine","M. Mitchell Waldrop","Licklider and the people who thought computers were for augmenting us"],
-   ["How the Internet Happened","Brian McCullough","Netscape to the iPhone, by someone who was paying attention throughout"],
-   ["Crypto Anarchy, Cyberstates and Pirate Utopias","Peter Ludlow (ed.)","the arguments from before any of this was settled"]]},
+   ["The Dream Machine","M. Mitchell Waldrop","Licklider and the people who thought computers were for augmenting us","https://stripe.press/book/the-dream-machine","English"],
+   ["How the Internet Happened","Brian McCullough","Netscape to the iPhone, by someone who was paying attention throughout","https://wwnorton.com/books/9781631493072","English"],
+   ["Crypto Anarchy, Cyberstates and Pirate Utopias","Peter Ludlow (ed.)","the arguments from before any of this was settled","https://mitpress.mit.edu/9780262621519/crypto-anarchy-cyberstates-and-pirate-utopias/","English"]]},
  fiction:[
-  ["Walkaway","Cory Doctorow","what people build once they stop asking permission"],
-  ["Infinite Jest","David Foster Wallace","a thousand pages on entertainment engineered to be impossible to stop. Written before the feed existed"],
-  ["Gravity's Rainbow","Thomas Pynchon","paranoia as a research method. The system turns out to be one machine"],
-  ["The Dispossessed","Ursula K. Le Guin","two economies, neither of them clean"]]};
+  ["Walkaway","Cory Doctorow","what people build once they stop asking permission","https://us.macmillan.com/books/9780765392770/walkaway","English"],
+  ["Infinite Jest","David Foster Wallace","a thousand pages on entertainment engineered to be impossible to stop. Written before the feed existed","https://www.hachettebookgroup.com/titles/david-foster-wallace/infinite-jest/9780316920049/?lens=little-brown","English"],
+  ["Gravity's Rainbow","Thomas Pynchon","paranoia as a research method. The system turns out to be one machine","https://www.penguinrandomhouse.com/books/299800/gravitys-rainbow-classics-deluxe-edition-by-thomas-pynchon/","English"],
+  ["The Dispossessed","Ursula K. Le Guin","two economies, neither of them clean","https://www.ursulakleguin.com/dispossessed","English"]]};
 
 /* ---- consulting --------------------------------------------------------- */
 const CONSULTING_INTRO = `
@@ -88,4 +88,6 @@ const CONSULTING_HELP=[
 
 const CONSULTING_BUILT=["Sprinter","ChainSafe Systems","Rhebo (acquired)","Ipoque – A R&S Company"];
 
-export { ME, INTRO, TALKS, HOBBIES, BOOKS, CONSULTING_INTRO, CONSULTING_HELP, CONSULTING_BUILT };
+// Add only an address explicitly approved for public display; no draft placeholder.
+const IMPRINT={name:ME.name,addressLines:[]};
+export { ME, INTRO, TALKS, HOBBIES, BOOKS, CONSULTING_INTRO, CONSULTING_HELP, CONSULTING_BUILT, IMPRINT };
