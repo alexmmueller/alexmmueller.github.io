@@ -1,0 +1,6 @@
+{
+  "mode": "demo",
+  "collection_enabled": false,
+  "model": "./model.demo.json",
+  "collector_base": ""
+}
