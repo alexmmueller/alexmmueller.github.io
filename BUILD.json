@@ -2,8 +2,8 @@
   "LICENSES/Apfel-Grotezk-OFL.txt": "c6b0b6376b9aa4290f1d4841f3fb12fae229710b3834fc9a77207d3f5ed9381a",
   "LICENSES/Commit-Mono-OFL.txt": "005e08f22d472be5139dcaf876dbed7ce8f17a501cd180c3259ad2aaf27237fe",
   "demos/next-page/README.md": "6118a622aeb167f898280daf063bf29eecdd254cacfb5f379043261430e22790",
-  "index.html": "bd379598beffce455d6de77c73a687d0aed58e579fa371f4974bf9812958c1a6",
-  "app.mjs": "0bb7a59a117c32ed4a782ed4a6e707d0ac996abacad2d9e9daaaa4723db3ac4f",
+  "index.html": "c8b372ebcb2ada598e37176690ec6dfea111bd8fb28e221766e10ce587d3f9e2",
+  "app.mjs": "dae7812ce31e2009900983d187778d77349797e122218d83538b21896e8307f5",
   "content.mjs": "b07a317e8327756b98910cb7412b2f8e94adf6ba076d115a5ffc54d206ae609a",
   "navigation.mjs": "144f81cd592ed64232737152952cf3ac2f9a763ea251b307ecebd2732d480800",
   "event-pass.mjs": "d07b2f3729a9b0719a2839b284d0c62e4301875ce97e649cf1ab5874f6057203",
@@ -21,5 +21,9 @@
   "scripts/train-demo.mjs": "770293f02a39c1e8cb808fee1b9987b131804d635c1ef26b466c1577baad3291",
   "data/demo-navigation.json": "0d21fed777d138c2bfc45cbab3b06ab18c88522c09da5529f2fbbbd36abe60c6",
   "model.demo.json": "31ddf6d6ae87947885d3f0bcbeb43c1aaf3aa1e3a1553ec398b858a6220eb38b",
-  "site-config.json": "01fb507bec45cd6037cddf5768528ab9628562037d85e614b799471309bb727a"
+  "site-config.json": "01fb507bec45cd6037cddf5768528ab9628562037d85e614b799471309bb727a",
+  "writing/economic-trust-part-1/index.html": "a84cbfd3b67b120fea615a4915f275c74da2390bbc3ae600840a9fe3e63ac57d",
+  "writing/economic-trust-part-2/index.html": "e7aa6c60aab0114f0b008b38384990ee42accf850cc30c863a4d1fd19534a1c3",
+  "writing/economic-trust-part-3/index.html": "01e9426ead1d52c133dc9d59638a185a42bca577b6a947d158a9d232206599b1",
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
